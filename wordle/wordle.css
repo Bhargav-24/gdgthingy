@@ -1,0 +1,250 @@
+:root {
+  --gray: #c0c0c0;
+  --light: #ffffff;
+  --mid: #dfdfdf;
+  --dark: #808080;
+  --deep: #404040;
+  --black: #000;
+  --navy: #000080;
+  --green: #008000;
+  --yellow: #808000;
+  --red: #800000;
+}
+
+* { box-sizing: border-box; }
+html, body { min-height: 100%; margin: 0; }
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #008080;
+  color: #111;
+  image-rendering: pixelated;
+}
+
+button { font: inherit; }
+
+.app-shell {
+  width: min(940px, calc(100vw - 22px));
+  margin: 18px auto;
+  background: var(--gray);
+  border-top: 3px solid var(--light);
+  border-left: 3px solid var(--light);
+  border-right: 3px solid var(--black);
+  border-bottom: 3px solid var(--black);
+  box-shadow: 10px 10px rgba(0,0,0,.3);
+}
+
+.app-titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 3px;
+  padding: 2px 4px;
+  background: var(--navy);
+  color: white;
+  height: 29px;
+}
+
+.app-title {
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.window-controls { display: flex; gap: 3px; }
+.window-controls button,
+.dialog-titlebar button {
+  width: 21px;
+  height: 20px;
+  padding: 0;
+  background: var(--gray);
+  border-top: 2px solid var(--light);
+  border-left: 2px solid var(--light);
+  border-right: 2px solid var(--deep);
+  border-bottom: 2px solid var(--deep);
+  line-height: 14px;
+  font-weight: bold;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-bottom: 2px solid var(--dark);
+}
+
+.toolbar button {
+  min-width: 88px;
+  padding: 5px 10px;
+  background: var(--gray);
+  border-top: 2px solid var(--light);
+  border-left: 2px solid var(--light);
+  border-right: 2px solid var(--black);
+  border-bottom: 2px solid var(--black);
+  cursor: pointer;
+}
+
+.toolbar button:active,
+.keyboard-key:active,
+.window-controls button:active,
+.dialog-titlebar button:active {
+  border-top-color: var(--black);
+  border-left-color: var(--black);
+  border-right-color: var(--light);
+  border-bottom-color: var(--light);
+}
+
+.toolbar-spacer { flex: 1; }
+.counter { font-family: "Courier New", monospace; font-size: 12px; }
+
+.game-panel {
+  padding: 22px 22px 26px;
+  background: #d4d0c8;
+}
+
+.instructions {
+  text-align: center;
+  margin-bottom: 14px;
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+}
+
+.board {
+  width: fit-content;
+  margin: 0 auto;
+  display: grid;
+  gap: 5px;
+}
+
+.board-row { display: grid; grid-template-columns: repeat(5, 58px); gap: 5px; }
+
+.tile {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  background: #eee;
+  border: 3px solid;
+  border-color: var(--dark) var(--light) var(--light) var(--dark);
+  font-size: 26px;
+  font-weight: bold;
+  font-family: "Courier New", monospace;
+  text-transform: uppercase;
+}
+
+.tile.filled {
+  border-color: var(--deep) var(--white) var(--white) var(--deep);
+}
+
+.tile.correct,
+.keyboard-key.correct {
+  background: var(--green);
+  color: #fff;
+}
+
+.tile.present,
+.keyboard-key.present {
+  background: #c6a600;
+  color: #fff;
+}
+
+.tile.absent,
+.keyboard-key.absent {
+  background: #666;
+  color: #fff;
+}
+
+.tile.bounce { animation: bounce .12s ease-in-out alternate 2; }
+@keyframes bounce { from { transform: scale(1); } to { transform: scale(1.04); } }
+
+.message {
+  min-height: 26px;
+  margin: 12px auto 4px;
+  text-align: center;
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.keyboard {
+  width: min(610px, 100%);
+  margin: 10px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+}
+
+.keyboard-key {
+  min-width: 39px;
+  height: 42px;
+  padding: 0 7px;
+  background: #e5e5e5;
+  border-top: 3px solid var(--light);
+  border-left: 3px solid var(--light);
+  border-right: 3px solid var(--deep);
+  border-bottom: 3px solid var(--deep);
+  cursor: pointer;
+  font-weight: bold;
+  font-family: "Courier New", monospace;
+}
+
+.keyboard-key.wide { min-width: 68px; }
+
+.statusbar {
+  display: flex;
+  justify-content: space-between;
+  border-top: 2px solid var(--light);
+  padding: 4px 7px;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  color: #222;
+}
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0,0,0,.25);
+}
+
+.dialog-backdrop.hidden { display: none; }
+
+.dialog {
+  width: min(420px, calc(100vw - 32px));
+  background: var(--gray);
+  border-top: 3px solid var(--light);
+  border-left: 3px solid var(--light);
+  border-right: 3px solid var(--black);
+  border-bottom: 3px solid var(--black);
+  box-shadow: 8px 8px rgba(0,0,0,.35);
+}
+
+.dialog-titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 3px;
+  padding: 2px 5px;
+  background: var(--navy);
+  color: #fff;
+  font: bold 13px "Courier New", monospace;
+}
+
+.dialog-body {
+  padding: 12px 15px 16px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.dialog-body hr { border: none; border-top: 2px solid var(--dark); margin: 14px 0; }
+
+@media (max-width: 560px) {
+  .app-shell { width: calc(100vw - 10px); margin: 5px auto; }
+  .game-panel { padding-inline: 8px; }
+  .board-row { grid-template-columns: repeat(5, 49px); }
+  .tile { width: 49px; height: 49px; font-size: 23px; }
+  .keyboard-key { min-width: 30px; height: 38px; padding-inline: 5px; }
+  .keyboard-key.wide { min-width: 56px; }
+}

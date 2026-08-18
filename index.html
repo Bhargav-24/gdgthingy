@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Computer</title>
+  <link rel="stylesheet" href="desktop.css" />
+</head>
+<body>
+  <main class="desktop" aria-label="Retro computer desktop">
+    <div class="desktop-noise"></div>
+    <div class="desktop-icon" id="startIcon" tabindex="0" role="button" aria-label="Open start.exe">
+      <div class="exe-icon" aria-hidden="true">
+        <div class="exe-window-bar"></div>
+        <div class="exe-window-body">
+          <span>_</span><span>&gt;</span>
+        </div>
+      </div>
+      <div class="icon-label">start.exe</div>
+    </div>
+
+    <div class="status-bar">
+      <span>MY COMPUTER</span>
+      <span id="clock">--:--</span>
+    </div>
+
+    <section class="warning-window" aria-hidden="true">
+      <div class="window-titlebar">
+        <span>WELCOME.EXE</span>
+        <button type="button" aria-label="Close">×</button>
+      </div>
+      <div class="window-content">
+        <div class="warning-symbol">!</div>
+        <div>
+          <strong>System ready.</strong>
+          <p>Double-click <b>start.exe</b> to begin.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="desktop.js"></script>
+</body>
+</html>

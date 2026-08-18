@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WORDLE.EXE</title>
+  <link rel="stylesheet" href="wordle.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-titlebar">
+      <div class="app-title">WORDLE.EXE</div>
+      <div class="window-controls">
+        <button type="button" aria-label="Minimize">_</button>
+        <button type="button" aria-label="Maximize">□</button>
+        <button type="button" id="closeButton" aria-label="Close">×</button>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Game toolbar">
+      <button type="button" id="newGameButton">New Game</button>
+      <button type="button" id="helpButton">Help</button>
+      <span class="toolbar-spacer"></span>
+      <span class="counter">TRIES: <b id="triesCounter">0/6</b></span>
+    </section>
+
+    <section class="game-panel">
+      <div class="instructions">Guess the 5-letter word.</div>
+      <div id="board" class="board" aria-label="Wordle board"></div>
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+      <div id="keyboard" class="keyboard" aria-label="On-screen keyboard"></div>
+    </section>
+
+    <footer class="statusbar">
+      <span>READY</span>
+      <span>WORDLE ENGINE 1.0</span>
+    </footer>
+  </main>
+
+  <div class="dialog-backdrop hidden" id="dialogBackdrop">
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+      <div class="dialog-titlebar">
+        <span id="dialogTitle">WORDLE HELP</span>
+        <button type="button" id="dialogClose" aria-label="Close dialog">×</button>
+      </div>
+      <div class="dialog-body">
+        <p><b>GREEN</b> = correct letter, correct position.</p>
+        <p><b>YELLOW</b> = correct letter, wrong position.</p>
+        <p><b>GRAY</b> = letter is not in the word.</p>
+        <hr />
+        <p>Use your keyboard or click the letters below.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="wordle.js"></script>
+</body>
+</html>
